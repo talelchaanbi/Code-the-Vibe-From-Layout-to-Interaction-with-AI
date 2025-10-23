@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Product Gallery – Code the Vibe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand">Code the Vibe</h1>
+      <button id="themeToggle" class="theme-toggle" aria-pressed="false" aria-label="Toggle dark mode">
+        <span class="icon" aria-hidden="true">🌙</span>
+        <span class="label">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro fade" data-delay="0.1">
+      <h2>Product Showcase</h2>
+      <p>Three sleek product cards with hover effects, a theme toggle, and smooth fade-in animations. No frameworks—just HTML, CSS, and JavaScript.</p>
+    </section>
+
+    <section class="gallery" aria-label="Product gallery">
+      <!-- Card 1 -->
+      <article class="card fade" data-delay="0.15">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1200&auto=format&fit=crop" alt="Minimalist wrist watch on a wooden surface" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Aura Watch</h3>
+          <p class="card-text">A minimalist timepiece with sapphire glass and a precision quartz movement.</p>
+          <div class="card-footer">
+            <span class="price">$129</span>
+            <button class="btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="card fade" data-delay="0.25">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1518444028785-639c1cd3ac92?q=80&w=1200&auto=format&fit=crop" alt="Wireless headphones floating against a gradient background" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Nebula Headphones</h3>
+          <p class="card-text">Immersive sound with hybrid ANC and 40-hour battery life for all-day flow.</p>
+          <div class="card-footer">
+            <span class="price">$199</span>
+            <button class="btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="card fade" data-delay="0.35">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1609250291996-fdebe6020a8f?q=80&w=1200&auto=format&fit=crop" alt="Smart lamp emitting warm light on a desk" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Glow Desk Lamp</h3>
+          <p class="card-text">Adaptive brightness with touch controls and wireless charging built-in.</p>
+          <div class="card-footer">
+            <span class="price">$89</span>
+            <button class="btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer container fade" data-delay="0.45">
+    <p>Built with HTML, CSS, and JavaScript • <a href="https://unsplash.com/" target="_blank" rel="noopener">Images via Unsplash</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
