@@ -80,5 +80,51 @@
     setupToggle();
     setupFadeIn();
     watchSystemTheme();
+    setupImageFallbacks();
   });
 })();
+
+// Fallbacks for images that fail to load (e.g., network/CORS blocks)
+function setupImageFallbacks() {
+  const placeholderSVG = encodeURIComponent(`
+    <svg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'>
+      <defs>
+        <linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>
+          <stop offset='0%' stop-color='#7c5cff'/>
+          <stop offset='100%' stop-color='#5b7cff'/>
+        </linearGradient>
+      </defs>
+      <rect width='100%' height='100%' fill='url(#g)'/>
+      <g fill='white' fill-opacity='0.9' font-family='Inter, Arial, sans-serif'>
+        <text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='42' font-weight='700'>Image unavailable</text>
+        <text x='50%' y='58%' dominant-baseline='middle' text-anchor='middle' font-size='20' fill-opacity='0.85'>Loaded fallback placeholder</text>
+      </g>
+    </svg>
+  `);
+  const fallbackSrc = `data:image/svg+xml;charset=utf-8,${placeholderSVG}`;
+
+  document.querySelectorAll('.card-media img').forEach((img) => {
+    const applyFallback = () => {
+      if (img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = 'true';
+      img.src = fallbackSrc;
+      img.removeAttribute('srcset');
+      img.loading = 'eager';
+      img.decoding = 'sync';
+      img.alt = (img.alt || 'Product image') + ' (placeholder)';
+    };
+
+    // If an error occurs at any time
+    img.addEventListener('error', applyFallback, { once: true });
+
+    // If the image has already failed before handlers attached
+    if (img.complete && img.naturalWidth === 0) {
+      applyFallback();
+    } else if (!img.complete) {
+      // After it loads, validate dimensions (some blockers result in 0 width)
+      img.addEventListener('load', () => {
+        if (img.naturalWidth === 0) applyFallback();
+      }, { once: true });
+    }
+  });
+}
